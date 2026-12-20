@@ -26,6 +26,15 @@ def find_topper(student_data):
     topper = max(student_data, key = lambda x : x['Marks'])
     return topper
 
+def calculate_pass_fail(student_data):
+    pass_count = sum(1 for student in student_data if student['Marks'] >= 33)
+    fail_count = len(student_data) - pass_count
+    return pass_count, fail_count
+
+def calculate_A_plus_count(student_data):
+    A_plus_count = sum(1 for student in student_data if student['Marks'] >= 80)
+    return A_plus_count
+
 def calculate_grade(marks):
     if marks >= 80:
         return 'A+'
@@ -47,4 +56,21 @@ def show_result_sheet(student_data):
     for student in student_data:
         print(f"\nName: {student['Name']}, \nMarks: {student['Marks']}, \nGrade: {calculate_grade(student['Marks'])}")
         
-        
+def class_result(student_data):
+    average = calculate_average(student_data)
+    topper = find_topper(student_data)
+    pass_fail_count = calculate_pass_fail(student_data)
+    A_plus_count = calculate_A_plus_count(student_data)
+    
+    print("\nClass Result:")
+    print(f"Average Marks: {average:.2f}")
+    print(f"Topper: {topper['Name']} with Marks {topper['Marks']}")
+    print(f"Number of Students Passed: {pass_fail_count[0]}")
+    print(f"Number of Students Failed: {pass_fail_count[1]}")
+    print(f"Number of Students with A+ Grade: {A_plus_count}")
+    
+result_data = students()
+show_result_sheet(result_data)
+class_result(result_data)
+
+
