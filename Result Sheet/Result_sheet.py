@@ -54,7 +54,7 @@ def calculate_grade(marks):
 def show_result_sheet(student_data):
     print("\nResult Sheet:")
     for student in student_data:
-        print(f"\nName: {student['Name']}, \nMarks: {student['Marks']}, \nGrade: {calculate_grade(student['Marks'])}")
+        print(f"\nName: {student['Name']} \nMarks: {student['Marks']} \nGrade: {calculate_grade(student['Marks'])}")
         
 def class_result(student_data):
     average = calculate_average(student_data)
