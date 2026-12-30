@@ -29,7 +29,7 @@ def book_ticket():
                 raise ValueError("Invalid category. Please enter General, Student, or Child.")
             num = int(input("Enter the number of tickets you want to book: "))
             if num <= 0:
-                raise ValueError("Invalid number of tickets. Please enter a positive integer.")
+                raise ValueError("Invalid number of tickets. Please enter a valid number")
             if num > total_tickets:
                 raise ValueError(f"Not enough tickets available. Only {total_tickets} tickets left.")
             total_tickets -= num
@@ -47,9 +47,9 @@ def seats_left():
     return total_tickets
     
 print("Welcome to the Bus Ticket Counter!")
-print("1. Book Ticket")
-print("2. Check Left Tickets")
-print("3. Check Today's Sold Tickets")
+print("1. Ticket Booking")
+print("2. Tickets Left for Today")
+print("3. Today's Revenue and Tickets Sold")
 print("4. Exit")
     
 while True:
@@ -67,8 +67,8 @@ while True:
         total_price = calculate_total_price(number, cat)
         revenue_generated(total_price)
         sold_ticket(number)
-        print(f"You have booked {number} {cat} category tickets.")
-        print(f"Your total price is: {total_price}")
+        print(f"{number} {cat} category tickets have been booked.")
+        print(f"Total cost is: {total_price}")
         
     elif choice == 2:
         print(f"Tickets left for today: {seats_left()}")
@@ -82,5 +82,4 @@ while True:
         
     elif choice == 4:
         sys.exit()
-        print(f"You have booked your tickets successfully.\nYour total price is: {total_price}\nYour tickets will be sent to your registered email address.\nHave a safe journey!")
         break
